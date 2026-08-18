@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="valorant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1923" />
+  <title>Valorant Accounts Boosting</title>
+  <style>
+    :root {
+      --bg: #0a1119;
+      --bg-soft: #0f1923;
+      --panel: #111d29;
+      --panel-2: #172433;
+      --panel-3: #1b2a3a;
+      --line: rgba(255,255,255,.09);
+      --text: #f7f8fa;
+      --muted: #8292a5;
+      --faint: #526173;
+      --accent: #ff4655;
+      --accent-2: #ff6b77;
+      --accent-soft: rgba(255,70,85,.14);
+      --success: #24d7a5;
+      --warning: #ffb543;
+      --danger: #ff4655;
+      --shadow: 0 24px 70px rgba(0,0,0,.36);
+      --radius: 18px;
+    }
+
+    html[data-theme="neon"] {
+      --bg: #090b16;
+      --bg-soft: #0e1222;
+      --panel: #13182b;
+      --panel-2: #1a2038;
+      --panel-3: #202744;
+      --accent: #7c5cff;
+      --accent-2: #a48fff;
+      --accent-soft: rgba(124,92,255,.16);
+    }
+
+    html[data-theme="ice"] {
+      --bg: #07141b;
+      --bg-soft: #0b1b24;
+      --panel: #102530;
+      --panel-2: #16313e;
+      --panel-3: #1c3b49;
+      --accent: #00c2ff;
+      --accent-2: #62dcff;
+      --accent-soft: rgba(0,194,255,.15);
+    }
+
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% -10%, var(--accent-soft), transparent 35%),
+        radial-gradient(circle at 92% 12%, rgba(255,255,255,.035), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -.01em;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 60px; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      margin-bottom: 26px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark {
+      width: 45px; height: 45px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(145deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 30px var(--accent-soft), inset 0 1px rgba(255,255,255,.25);
+      font-weight: 900; font-size: 20px;
+    }
+    .brand h1 { margin: 0; font-size: 20px; line-height: 1.15; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .device-badge {
+      display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px;
+      padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--success); box-shadow: 0 0 14px rgba(36,215,165,.7); }
+
+    .icon-btn, .btn {
+      border: 1px solid var(--line); color: var(--text); background: var(--panel-2);
+      border-radius: 12px; min-height: 42px; transition: .18s ease;
+    }
+    .icon-btn { width: 42px; display: grid; place-items: center; font-size: 18px; }
+    .btn { padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; }
+    .btn:hover, .icon-btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.18); }
+    .btn-primary { background: linear-gradient(145deg, var(--accent), var(--accent-2)); border-color: transparent; box-shadow: 0 12px 28px var(--accent-soft); }
+    .btn-ghost { background: transparent; }
+    .btn-danger { color: #ffd8dc; border-color: rgba(255,70,85,.28); background: rgba(255,70,85,.08); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.025), transparent), var(--panel);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    }
+    .stat-label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+    .stat-value { font-size: 28px; font-weight: 850; margin: 9px 0 2px; }
+    .stat-sub { color: var(--faint); font-size: 12px; }
+
+    .toolbar {
+      display: grid; grid-template-columns: minmax(220px, 1fr) 150px 165px auto; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .control {
+      width: 100%; height: 44px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--panel); color: var(--text); outline: none; padding: 0 13px;
+    }
+    .control:focus, .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .toolbar-actions { display: flex; gap: 9px; }
+
+    .page-tabs {
+      display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; flex-wrap: wrap;
+    }
+    .page-tab {
+      border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.025);
+      color: var(--muted); min-height: 40px; padding: 0 14px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px;
+      transition: .18s ease;
+    }
+    .page-tab:hover { color: var(--text); border-color: rgba(255,255,255,.18); transform: translateY(-1px); }
+    .page-tab.active { color: var(--text); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 38%, transparent); }
+    .page-count { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; display: inline-grid; place-items: center; background: rgba(255,255,255,.07); color: var(--text); font-size: 11px; }
+    .page-help { color: var(--faint); font-size: 12px; margin: -3px 2px 12px; line-height: 1.5; }
+
+    .date-row { display: flex; align-items: center; justify-content: space-between; margin: 17px 2px 12px; }
+    .date-label { color: var(--muted); font-size: 13px; }
+    .result-count { color: var(--faint); font-size: 12px; }
+
+    .accounts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .account-card {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 17px;
+      box-shadow: 0 10px 36px rgba(0,0,0,.16); transition: .2s ease;
+    }
+    .account-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); opacity: .8; }
+    .account-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.16); }
+    .account-card.is-disabled { opacity: .65; }
+    .account-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 13px; }
+    .account-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .account-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .badge { padding: 7px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid var(--line); white-space: nowrap; }
+    .badge-ready { color: var(--success); background: rgba(36,215,165,.08); border-color: rgba(36,215,165,.24); }
+    .badge-limit { color: var(--warning); background: rgba(255,181,67,.08); border-color: rgba(255,181,67,.24); }
+    .badge-disabled { color: var(--muted); }
+    .badge-total { color: var(--accent-2); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 38%, transparent); }
+
+    .credential-row {
+      display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center;
+      min-height: 42px; padding: 0 10px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-2);
+    }
+    .credential-row label { color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .credential-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #d8e0ea; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row-actions { display: flex; gap: 5px; }
+    .mini-btn { width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+    .mini-btn:hover { background: rgba(255,255,255,.06); color: var(--text); }
+
+    .meta-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .chip { color: var(--muted); font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 9px; background: rgba(255,255,255,.025); }
+
+    .usage-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .usage-copy strong { display: block; font-size: 13px; }
+    .usage-copy span { color: var(--muted); font-size: 11px; }
+    .stepper { display: flex; align-items: center; gap: 7px; }
+    .step-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 20px; }
+    .step-btn.plus { background: var(--accent-soft); color: var(--accent-2); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .use-count { min-width: 50px; text-align: center; font-weight: 850; }
+    .progress { height: 5px; background: rgba(255,255,255,.06); border-radius: 99px; margin-top: 9px; overflow: hidden; }
+    .progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: inherit; }
+    .card-footer { display: flex; justify-content: flex-end; gap: 6px; margin-top: 12px; }
+    .cooldown-panel {
+      margin-top: 13px; padding: 13px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025);
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+    }
+    .cooldown-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 5px; }
+    .cooldown-time { font-size: 22px; font-weight: 900; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+    .time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+    .time-box { border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); padding: 10px; }
+    .time-box span { display: block; color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 5px; }
+    .time-box strong { display: block; color: #d8e0ea; font-size: 12px; line-height: 1.35; }
+
+    .empty {
+      min-height: 330px; border: 1px dashed rgba(255,255,255,.14); border-radius: 20px;
+      background: rgba(255,255,255,.015); display: grid; place-items: center; text-align: center; padding: 30px;
+    }
+    .empty-icon { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 18px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-2); font-size: 26px; }
+    .empty h3 { margin: 0 0 6px; }
+    .empty p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.68); backdrop-filter: blur(9px); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: min(620px, 100%); max-height: calc(100vh - 36px); overflow: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--bg-soft); box-shadow: var(--shadow); }
+    .modal.large { width: min(760px, 100%); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 19px 20px; border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+    .modal-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .modal-body { padding: 20px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; color: var(--muted); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); color: var(--text); outline: 0; padding: 11px 12px;
+    }
+    .field textarea { min-height: 105px; resize: vertical; }
+    .hint { color: var(--faint); font-size: 11px; line-height: 1.5; }
+
+    .import-preview { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .preview-head { padding: 11px 13px; color: var(--muted); font-size: 12px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+    .preview-list { max-height: 220px; overflow: auto; }
+    .preview-item { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 10px; padding: 10px 13px; font-size: 12px; border-bottom: 1px solid var(--line); }
+    .preview-item:last-child { border-bottom: 0; }
+    .preview-index { color: var(--success); }
+    .preview-item code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #dce4ee; }
+
+    .settings-grid { display: grid; gap: 12px; }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .setting-row h4 { margin: 0 0 4px; font-size: 13px; }
+    .setting-row p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 100; transform: translateY(20px); opacity: 0; pointer-events: none; background: #101a24; border: 1px solid var(--line); color: var(--text); padding: 12px 15px; border-radius: 12px; box-shadow: var(--shadow); transition: .22s ease; font-size: 13px; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .footer-note { text-align: center; color: var(--faint); font-size: 11px; margin-top: 32px; }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar .search { grid-column: 1 / -1; }
+      .toolbar-actions { justify-content: flex-end; }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 20px, 1180px); padding-top: 16px; }
+      .topbar { align-items: flex-start; }
+      .device-badge { display: none; }
+      .accounts-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .stat-card { padding: 14px; }
+      .stat-value { font-size: 23px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .toolbar .search { grid-column: auto; }
+      .toolbar-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .time-grid { grid-template-columns: 1fr; }
+      .cooldown-panel { grid-template-columns: 1fr; }
+      .top-actions .btn-label { display: none; }
+      .brand h1 { font-size: 17px; }
+      .credential-row { grid-template-columns: 48px 1fr auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <h1>Valorant Accounts Boosting</h1>
+          <p>Private daily account usage tracker</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="device-badge"><span class="dot"></span> Saved on this device</div>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <article class="stat-card"><div class="stat-label">◈ Total Accounts</div><div class="stat-value" id="totalAccounts">0</div><div class="stat-sub">stored on this browser</div></article>
+      <article class="stat-card"><div class="stat-label">◎ Used Today</div><div class="stat-value" id="usedToday">0/0</div><div class="stat-sub" id="todayLabel">today</div></article>
+      <article class="stat-card"><div class="stat-label">✓ Available Accounts</div><div class="stat-value" id="availableUses">0</div><div class="stat-sub">ready on home page</div></article>
+      <article class="stat-card"><div class="stat-label">↗ Total Uses</div><div class="stat-value" id="totalUses">0</div><div class="stat-sub">all time</div></article>
+    </section>
+
+    <section class="toolbar">
+      <input class="control search" id="searchInput" placeholder="Search account name, username, rank or region..." />
+      <select class="control" id="filterSelect">
+        <option value="all">All accounts</option>
+        <option value="available">Available today</option>
+        <option value="used">Used today</option>
+        <option value="full">Daily limit reached</option>
+        <option value="disabled">Disabled</option>
+      </select>
+      <select class="control" id="sortSelect">
+        <option value="newest">Newest first</option>
+        <option value="name">Name A–Z</option>
+        <option value="most">Most used</option>
+        <option value="least">Least used</option>
+      </select>
+      <div class="toolbar-actions">
+        <button class="btn btn-ghost" id="bulkBtn">⇧ <span class="btn-label">Bulk Import</span></button>
+        <button class="btn btn-primary" id="addBtn">＋ <span class="btn-label">Add Account</span></button>
+      </div>
+    </section>
+
+    <section class="page-tabs" aria-label="Account pages">
+      <button class="page-tab active" data-view="home" id="homeTab">⌂ Home / Available <span class="page-count" id="homeCount">0</span></button>
+      <button class="page-tab" data-view="inuse" id="inUseTab">⏱ In Use / 22h Cooldown <span class="page-count" id="inUseCount">0</span></button>
+    </section>
+    <div class="page-help" id="pageHelp"></div>
+
+    <div class="date-row">
+      <div class="date-label" id="fullDate"></div>
+      <div class="result-count" id="resultCount">0 accounts</div>
+    </div>
+
+    <section id="accountsGrid" class="accounts-grid"></section>
+    <section id="emptyState" class="empty" hidden>
+      <div>
+        <div class="empty-icon">◈</div>
+        <h3>No accounts yet</h3>
+        <p>Add one account or paste all credentials together with Bulk Import.</p>
+        <button class="btn btn-primary" id="emptyAddBtn">＋ Add First Account</button>
+      </div>
+    </section>
+
+    <div class="footer-note">Data stays in this browser profile using local storage. Export a backup before clearing browser data.</div>
+  </main>
+
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal">
+      <div class="modal-head"><div><h2 id="accountModalTitle">Add Account</h2><p>Create or update a Valorant boosting account.</p></div><button class="icon-btn modal-close">×</button></div>
+      <form id="accountForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field"><label>Account Name</label><input id="accountName" required placeholder="e.g. EU Diamond #1" /></div>
+            <div class="field"><label>Daily Use Limit</label><input id="dailyLimit" type="number" min="1" max="999" value="1" required /></div>
+            <div class="field"><label>Username / Email</label><input id="username" required autocomplete="off" /></div>
+            <div class="field"><label>Password</label><input id="password" required autocomplete="new-password" /></div>
+            <div class="field"><label>FE (First Email)</label><input id="feEmail" type="email" autocomplete="off" placeholder="firstemail@example.com" /></div>
+            <div class="field"><label>FE Password</label><input id="fePassword" autocomplete="new-password" /></div>
+            <div class="field"><label>Rank</label><input id="rank" placeholder="Iron, Gold, Diamond..." /></div>
+            <div class="field"><label>Region</label><select id="region"><option>EU</option><option>NA</option><option>AP</option><option>LATAM</option><option>BR</option><option>KR</option><option>Other</option></select></div>
+            <div class="field"><label>Status</label><select id="accountStatus"><option value="active">Active</option><option value="disabled">Disabled</option></select></div>
+            <div class="field"><label>Today Uses</label><input id="todayUsesInput" type="number" min="0" value="0" /></div>
+            <div class="field"><label>All-Time Uses</label><input id="allTimeUsesInput" type="number" min="0" value="0" /></div>
+            <div class="field full"><label>Notes</label><textarea id="notes" placeholder="Optional customer, order, recovery email or account notes..."></textarea></div>
+          </div>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn btn-ghost modal-close">Cancel</button><button class="btn btn-primary" type="submit">Save Account</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bulkModal">
+    <div class="modal large">
+      <div class="modal-head"><div><h2>Bulk Import Accounts</h2><p>Paste one account per line. Space, colon or pipe formats are supported.</p></div><button class="icon-btn modal-close">×</button></div>
+      <div class="modal-body">
+        <div class="field full">
+          <label>Paste Credentials</label>
+          <textarea id="bulkText" style="min-height:180px" placeholder="username1 password1&#10;username2:password2&#10;username3 | password3"></textarea>
+          <div class="hint">The first value becomes the username and the second becomes the password. Account names are generated automatically and can be edited later.</div>
+        </div>
+        <div class="import-preview" id="importPreview" hidden>
+          <div class="preview-head" id="previewHead">0 valid accounts detected</div>
+          <div class="preview-list" id="previewList"></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-ghost modal-close">Cancel</button><button class="btn btn-primary" id="importBtn" disabled>＋ Import Accounts</button></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head"><div><h2>Dashboard Settings</h2><p>Theme, backups and device storage controls.</p></div><button class="icon-btn modal-close">×</button></div>
+      <div class="modal-body">
+        <div class="settings-grid">
+          <div class="setting-row"><div><h4>Color Theme</h4><p>Change the complete dashboard accent theme.</p></div><select class="control" id="themeSelect" style="width:160px"><option value="valorant">Valorant Red</option><option value="neon">Neon Purple</option><option value="ice">Ice Blue</option><option value="emerald">Emerald Green</option><option value="sunset">Sunset Orange</option><option value="gold">Royal Gold</option><option value="rose">Rose Pink</option><option value="magenta">Magenta</option><option value="cyan">Cyber Cyan</option><option value="cobalt">Cobalt Blue</option><option value="indigo">Deep Indigo</option><option value="lavender">Lavender</option><option value="grape">Grape</option><option value="plum">Plum</option><option value="coral">Coral</option><option value="peach">Peach</option><option value="amber">Amber</option><option value="lime">Lime</option><option value="mint">Mint</option><option value="teal">Teal</option><option value="aqua">Aqua</option><option value="ocean">Ocean Blue</option><option value="sapphire">Sapphire</option><option value="royal">Royal Blue</option><option value="electric">Electric Blue</option><option value="steel">Steel Blue</option><option value="slate">Slate</option><option value="graphite">Graphite Silver</option><option value="crimson">Crimson</option><option value="ruby">Ruby</option><option value="cherry">Cherry</option><option value="scarlet">Scarlet</option><option value="copper">Copper</option><option value="bronze">Bronze</option><option value="sand">Desert Sand</option><option value="coffee">Coffee</option><option value="forest">Forest Green</option><option value="jungle">Jungle Green</option><option value="moss">Moss Green</option><option value="olive">Olive</option><option value="lemon">Lemon</option><option value="tangerine">Tangerine</option><option value="pumpkin">Pumpkin</option><option value="orchid">Orchid</option><option value="fuchsia">Fuchsia</option><option value="bubblegum">Bubblegum Pink</option><option value="sky">Sky Blue</option><option value="arctic">Arctic</option><option value="aurora">Aurora</option><option value="toxic">Toxic Green</option></select></div>
+          <div class="setting-row"><div><h4>Reset Today's Usage</h4><p>Sets all daily counters to zero without removing all-time totals.</p></div><button class="btn btn-ghost" id="resetTodayBtn">Reset Today</button></div>
+          <div class="setting-row"><div><h4>Export Backup</h4><p>Download a JSON backup for transfer or recovery.</p></div><button class="btn btn-ghost" id="exportBtn">Export</button></div>
+          <div class="setting-row"><div><h4>Import Backup</h4><p>Restore an exported JSON backup on this browser.</p></div><button class="btn btn-ghost" id="backupImportBtn">Choose File</button><input id="backupFile" type="file" accept="application/json" hidden /></div>
+          <div class="setting-row"><div><h4>Delete All Data</h4><p>Permanently removes all saved accounts from this browser.</p></div><button class="btn btn-danger" id="clearAllBtn">Delete All</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'valorant_accounts_boosting_v1';
+    const THEME_KEY = 'valorant_accounts_theme_v1';
+    const COOLDOWN_HOURS = 22;
+    const COOLDOWN_MS = COOLDOWN_HOURS * 60 * 60 * 1000;
+
+
+    const THEMES = {
+      valorant: { label: 'Valorant Red', accent: '#ff4655', accent2: '#ff6b77', hue: 355 },
+      neon: { label: 'Neon Purple', accent: '#7c5cff', accent2: '#a48fff', hue: 252 },
+      ice: { label: 'Ice Blue', accent: '#00c2ff', accent2: '#62dcff', hue: 195 },
+      emerald: { label: 'Emerald Green', accent: '#20d98b', accent2: '#66f0b4', hue: 154 },
+      sunset: { label: 'Sunset Orange', accent: '#ff6b35', accent2: '#ff9a62', hue: 18 },
+      gold: { label: 'Royal Gold', accent: '#f6c344', accent2: '#ffe08a', hue: 44 },
+      rose: { label: 'Rose Pink', accent: '#ff4f87', accent2: '#ff82a9', hue: 340 },
+      magenta: { label: 'Magenta', accent: '#e83cff', accent2: '#f07cff', hue: 292 },
+      cyan: { label: 'Cyber Cyan', accent: '#00e5e5', accent2: '#61ffff', hue: 180 },
+      cobalt: { label: 'Cobalt Blue', accent: '#3478f6', accent2: '#75a5ff', hue: 218 },
+      indigo: { label: 'Deep Indigo', accent: '#5965ff', accent2: '#8992ff', hue: 234 },
+      lavender: { label: 'Lavender', accent: '#9b7bff', accent2: '#c1adff', hue: 266 },
+      grape: { label: 'Grape', accent: '#8a4fff', accent2: '#b383ff', hue: 270 },
+      plum: { label: 'Plum', accent: '#b44cff', accent2: '#d08aff', hue: 285 },
+      coral: { label: 'Coral', accent: '#ff6f61', accent2: '#ff9c93', hue: 6 },
+      peach: { label: 'Peach', accent: '#ff9f70', accent2: '#ffc09f', hue: 24 },
+      amber: { label: 'Amber', accent: '#ffb000', accent2: '#ffd05b', hue: 40 },
+      lime: { label: 'Lime', accent: '#9be22d', accent2: '#c1f26f', hue: 82 },
+      mint: { label: 'Mint', accent: '#4de3b3', accent2: '#88f1cf', hue: 162 },
+      teal: { label: 'Teal', accent: '#19c6a3', accent2: '#65dfc7', hue: 170 },
+      aqua: { label: 'Aqua', accent: '#20d7d7', accent2: '#72eded', hue: 184 },
+      ocean: { label: 'Ocean Blue', accent: '#1597e5', accent2: '#65baf0', hue: 202 },
+      sapphire: { label: 'Sapphire', accent: '#246bfd', accent2: '#6c9bff', hue: 222 },
+      royal: { label: 'Royal Blue', accent: '#4355e8', accent2: '#7d8af5', hue: 232 },
+      electric: { label: 'Electric Blue', accent: '#1f8cff', accent2: '#68b1ff', hue: 208 },
+      steel: { label: 'Steel Blue', accent: '#5f87a8', accent2: '#91abc1', hue: 207 },
+      slate: { label: 'Slate', accent: '#7b8da6', accent2: '#a2afc0', hue: 215 },
+      graphite: { label: 'Graphite Silver', accent: '#a9b0ba', accent2: '#d3d7dd', hue: 220 },
+      crimson: { label: 'Crimson', accent: '#dc2f55', accent2: '#f0607d', hue: 346 },
+      ruby: { label: 'Ruby', accent: '#e03a5c', accent2: '#f16f89', hue: 348 },
+      cherry: { label: 'Cherry', accent: '#f04466', accent2: '#ff7b94', hue: 350 },
+      scarlet: { label: 'Scarlet', accent: '#ff3b30', accent2: '#ff746b', hue: 4 },
+      copper: { label: 'Copper', accent: '#c97842', accent2: '#e6a071', hue: 24 },
+      bronze: { label: 'Bronze', accent: '#b9863d', accent2: '#d6ae70', hue: 34 },
+      sand: { label: 'Desert Sand', accent: '#d3a85f', accent2: '#ead09a', hue: 38 },
+      coffee: { label: 'Coffee', accent: '#9b6b4b', accent2: '#c28d68', hue: 25 },
+      forest: { label: 'Forest Green', accent: '#2ba66f', accent2: '#66c99a', hue: 145 },
+      jungle: { label: 'Jungle Green', accent: '#18b57a', accent2: '#5fd7a3', hue: 155 },
+      moss: { label: 'Moss Green', accent: '#7ea646', accent2: '#a8c978', hue: 86 },
+      olive: { label: 'Olive', accent: '#9b9f34', accent2: '#c0c566', hue: 63 },
+      lemon: { label: 'Lemon', accent: '#e6da32', accent2: '#f3eb78', hue: 57 },
+      tangerine: { label: 'Tangerine', accent: '#ff8a24', accent2: '#ffb268', hue: 28 },
+      pumpkin: { label: 'Pumpkin', accent: '#f36c21', accent2: '#fa9a5f', hue: 22 },
+      orchid: { label: 'Orchid', accent: '#c259e8', accent2: '#da8df2', hue: 282 },
+      fuchsia: { label: 'Fuchsia', accent: '#ef3ecf', accent2: '#f47be0', hue: 310 },
+      bubblegum: { label: 'Bubblegum Pink', accent: '#ff66b3', accent2: '#ff9ccd', hue: 330 },
+      sky: { label: 'Sky Blue', accent: '#45b8ff', accent2: '#86d2ff', hue: 198 },
+      arctic: { label: 'Arctic', accent: '#5dd9ff', accent2: '#a0ecff', hue: 190 },
+      aurora: { label: 'Aurora', accent: '#31d9a4', accent2: '#7d8cff', hue: 160 },
+      toxic: { label: 'Toxic Green', accent: '#72f238', accent2: '#a7ff7f', hue: 104 }
+    };
+
+    function hexToRgba(hex, alpha = .15) {
+      const clean = hex.replace('#', '');
+      const value = parseInt(clean, 16);
+      const r = (value >> 16) & 255;
+      const g = (value >> 8) & 255;
+      const b = value & 255;
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function applyTheme(name) {
+      const theme = THEMES[name] || THEMES.valorant;
+      const root = document.documentElement;
+      const originalPalettes = {
+        valorant: ['#0a1119','#0f1923','#111d29','#172433','#1b2a3a','rgba(255,70,85,.14)'],
+        neon: ['#090b16','#0e1222','#13182b','#1a2038','#202744','rgba(124,92,255,.16)'],
+        ice: ['#07141b','#0b1b24','#102530','#16313e','#1c3b49','rgba(0,194,255,.15)']
+      };
+      const original = originalPalettes[name];
+      root.dataset.theme = name;
+      if (original) {
+        root.style.setProperty('--bg', original[0]);
+        root.style.setProperty('--bg-soft', original[1]);
+        root.style.setProperty('--panel', original[2]);
+        root.style.setProperty('--panel-2', original[3]);
+        root.style.setProperty('--panel-3', original[4]);
+        root.style.setProperty('--accent-soft', original[5]);
+      } else {
+        const h = theme.hue;
+        root.style.setProperty('--bg', `hsl(${h} 34% 6%)`);
+        root.style.setProperty('--bg-soft', `hsl(${h} 31% 9%)`);
+        root.style.setProperty('--panel', `hsl(${h} 29% 11%)`);
+        root.style.setProperty('--panel-2', `hsl(${h} 27% 14%)`);
+        root.style.setProperty('--panel-3', `hsl(${h} 25% 17%)`);
+        root.style.setProperty('--accent-soft', hexToRgba(theme.accent, .15));
+      }
+      root.style.setProperty('--accent', theme.accent);
+      root.style.setProperty('--accent-2', theme.accent2);
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const state = { accounts: [], editingId: null, passwordVisible: new Set(), fePasswordVisible: new Set(), bulkParsed: [], activeView: 'home' };
+
+    function localDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function createId() {
+      return (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
+    }
+
+    function escapeHtml(value = '') {
+      return String(value).replace(/[&<>'"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    }
+
+    function timestamp(value) {
+      const t = Date.parse(value || '');
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function isCoolingDown(account) {
+      return timestamp(account.cooldownUntil) > Date.now();
+    }
+
+    function formatDateTime(value) {
+      const t = typeof value === 'number' ? value : timestamp(value);
+      if (!t) return 'Not recorded';
+      return new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    }
+
+    function formatDuration(ms) {
+      if (ms <= 0) return 'Ready now';
+      const totalSeconds = Math.ceil(ms / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      return `${hours}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+    }
+
+    function cooldownAccounts() {
+      return state.accounts.filter(isCoolingDown);
+    }
+
+    function availableHomeAccounts() {
+      return state.accounts.filter(a => !isCoolingDown(a));
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        state.accounts = Array.isArray(saved.accounts) ? saved.accounts : [];
+        const today = localDateKey();
+        if (saved.lastDate !== today) {
+          state.accounts = state.accounts.map(a => ({ ...a, todayUses: 0 }));
+          saveState();
+        }
+      } catch {
+        state.accounts = [];
+      }
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'valorant';
+      const theme = THEMES[savedTheme] ? savedTheme : 'valorant';
+      applyTheme(theme);
+      $('themeSelect').value = theme;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ accounts: state.accounts, lastDate: localDateKey(), updatedAt: new Date().toISOString() }));
+    }
+
+    function showToast(message) {
+      const toast = $('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function formatDate() {
+      const now = new Date();
+      $('fullDate').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      $('todayLabel').textContent = now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    function getFilteredAccounts() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const filter = $('filterSelect').value;
+      const sort = $('sortSelect').value;
+      let list = state.accounts.filter(a => state.activeView === 'inuse' ? isCoolingDown(a) : !isCoolingDown(a));
+      list = list.filter(a => {
+        const text = [a.name, a.username, a.feEmail, a.rank, a.region, a.notes].join(' ').toLowerCase();
+        const matchSearch = !q || text.includes(q);
+        const limit = Number(a.dailyLimit || 1);
+        const used = Number(a.todayUses || 0);
+        const cooling = isCoolingDown(a);
+        const matchFilter = filter === 'all' ||
+          (filter === 'available' && !cooling && a.status !== 'disabled') ||
+          (filter === 'used' && used > 0) ||
+          (filter === 'full' && used >= limit) ||
+          (filter === 'disabled' && a.status === 'disabled');
+        return matchSearch && matchFilter;
+      });
+      list.sort((a, b) => {
+        if (state.activeView === 'inuse') return timestamp(a.cooldownUntil) - timestamp(b.cooldownUntil);
+        if (sort === 'name') return a.name.localeCompare(b.name);
+        if (sort === 'most') return (b.totalUses || 0) - (a.totalUses || 0);
+        if (sort === 'least') return (a.totalUses || 0) - (b.totalUses || 0);
+        return (b.createdAt || '').localeCompare(a.createdAt || '');
+      });
+      return list;
+    }
+
+    function render() {
+      const total = state.accounts.length;
+      const coolingCount = cooldownAccounts().length;
+      const homeCount = availableHomeAccounts().length;
+      const used = state.accounts.reduce((sum, a) => sum + Number(a.todayUses || 0), 0);
+      const capacity = state.accounts.filter(a => a.status !== 'disabled').reduce((sum, a) => sum + Number(a.dailyLimit || 1), 0);
+      const allTime = state.accounts.reduce((sum, a) => sum + Number(a.totalUses || 0), 0);
+      $('totalAccounts').textContent = total;
+      $('usedToday').textContent = `${used}/${capacity}`;
+      $('availableUses').textContent = homeCount;
+      $('totalUses').textContent = allTime;
+      $('homeCount').textContent = homeCount;
+      $('inUseCount').textContent = coolingCount;
+      document.querySelectorAll('.page-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.view === state.activeView));
+      $('pageHelp').textContent = state.activeView === 'inuse'
+        ? `Accounts stay here for ${COOLDOWN_HOURS} hours after pressing + Use, then automatically return to Home.`
+        : `Press + Use to move an account to the In Use page for ${COOLDOWN_HOURS} hours.`;
+
+      const list = getFilteredAccounts();
+      const label = state.activeView === 'inuse' ? 'in-use account' : 'available account';
+      $('resultCount').textContent = `${list.length} ${label}${list.length === 1 ? '' : 's'}`;
+      $('accountsGrid').innerHTML = list.map(a => state.activeView === 'inuse' ? renderInUseCard(a) : renderCard(a)).join('');
+
+      const showFirstEmpty = list.length === 0 && total === 0 && state.activeView === 'home';
+      $('accountsGrid').hidden = showFirstEmpty;
+      $('emptyState').hidden = !showFirstEmpty;
+      if (!showFirstEmpty && list.length === 0) {
+        $('accountsGrid').hidden = false;
+        const icon = state.activeView === 'inuse' ? '⏱' : '⌕';
+        const title = state.activeView === 'inuse' ? 'No accounts in use' : 'No matching accounts';
+        const copy = state.activeView === 'inuse'
+          ? `When you press + Use, that account will appear here with the exact used time and ${COOLDOWN_HOURS}-hour countdown.`
+          : 'Try another search or filter.';
+        $('accountsGrid').innerHTML = `<div class="empty" style="grid-column:1/-1;min-height:220px"><div><div class="empty-icon">${icon}</div><h3>${title}</h3><p>${copy}</p></div></div>`;
+      }
+    }
+
+    function renderCard(a) {
+      const limit = Number(a.dailyLimit || 1);
+      const today = Number(a.todayUses || 0);
+      const percent = Math.min(100, Math.round((today / limit) * 100));
+      const disabled = a.status === 'disabled';
+      const full = false;
+      const available = Math.max(0, limit - today);
+      const allTimeUses = Math.max(0, Number(a.totalUses || 0));
+      const badgeClass = 'badge-total';
+      const badgeText = `${allTimeUses} all-time use${allTimeUses === 1 ? '' : 's'}`;
+      const visible = state.passwordVisible.has(a.id);
+      const feVisible = state.fePasswordVisible.has(a.id);
+      const passwordText = visible ? escapeHtml(a.password) : '•'.repeat(Math.min(Math.max(String(a.password).length, 8), 18));
+      const fePasswordText = feVisible ? escapeHtml(a.fePassword || '') : '•'.repeat(Math.min(Math.max(String(a.fePassword || '').length, 8), 18));
+      return `
+        <article class="account-card ${disabled ? 'is-disabled' : ''}" data-id="${a.id}">
+          <div class="account-head">
+            <div><h3 class="account-title">${escapeHtml(a.name)}</h3><div class="account-sub">Added ${new Date(a.createdAt).toLocaleDateString()}</div></div>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="credential-row"><label>ID</label><div class="credential-value">${escapeHtml(a.username)}</div><div class="row-actions"><button class="mini-btn" onclick="copyValue('${a.id}','username')" title="Copy username">⧉</button></div></div>
+          <div class="credential-row"><label>PASS</label><div class="credential-value">${passwordText}</div><div class="row-actions"><button class="mini-btn" onclick="togglePassword('${a.id}')" title="Show password">${visible ? '◉' : '◎'}</button><button class="mini-btn" onclick="copyValue('${a.id}','password')" title="Copy password">⧉</button></div></div>
+          <div class="credential-row"><label>FE</label><div class="credential-value">${escapeHtml(a.feEmail || 'Not set')}</div><div class="row-actions"><button class="mini-btn" onclick="copyValue('${a.id}','feEmail')" title="Copy first email">⧉</button></div></div>
+          <div class="credential-row"><label>FE PASS</label><div class="credential-value">${a.fePassword ? fePasswordText : 'Not set'}</div><div class="row-actions"><button class="mini-btn" onclick="toggleFePassword('${a.id}')" title="Show FE password" ${a.fePassword ? '' : 'disabled'}>${feVisible ? '◉' : '◎'}</button><button class="mini-btn" onclick="copyValue('${a.id}','fePassword')" title="Copy FE password" ${a.fePassword ? '' : 'disabled'}>⧉</button></div></div>
+          <div class="meta-row">
+            <span class="chip">Rank: ${escapeHtml(a.rank || 'Not set')}</span>
+            <span class="chip">Region: ${escapeHtml(a.region || 'Other')}</span>
+            <span class="chip">${disabled ? 'Status: Disabled' : `Available today: ${available}`}</span>
+          </div>
+          <div class="usage-panel">
+            <div class="usage-copy"><strong>Daily usage</strong><span>${today} of ${limit} uses today</span><div class="progress"><span style="width:${percent}%"></span></div></div>
+            <div class="stepper"><button class="step-btn" onclick="changeUse('${a.id}',-1)" ${today <= 0 ? 'disabled' : ''}>−</button><div class="use-count">${today}</div><button class="step-btn plus" onclick="changeUse('${a.id}',1)" ${disabled || full ? 'disabled' : ''}>＋</button></div>
+          </div>
+          <div class="card-footer"><button class="mini-btn" onclick="editAccount('${a.id}')" title="Edit account">✎</button><button class="mini-btn" onclick="deleteAccount('${a.id}')" title="Delete account">⌫</button></div>
+        </article>`;
+    }
+
+    function renderInUseCard(a) {
+      const readyAt = timestamp(a.cooldownUntil);
+      const usedAt = timestamp(a.lastUsedAt);
+      const remaining = Math.max(0, readyAt - Date.now());
+      const visible = state.passwordVisible.has(a.id);
+      const feVisible = state.fePasswordVisible.has(a.id);
+      const passwordText = visible ? escapeHtml(a.password) : '•'.repeat(Math.min(Math.max(String(a.password).length, 8), 18));
+      const fePasswordText = feVisible ? escapeHtml(a.fePassword || '') : '•'.repeat(Math.min(Math.max(String(a.fePassword || '').length, 8), 18));
+      const allTimeUses = Math.max(0, Number(a.totalUses || 0));
+      return `
+        <article class="account-card" data-id="${a.id}">
+          <div class="account-head">
+            <div><h3 class="account-title">${escapeHtml(a.name)}</h3><div class="account-sub">Moved after + Use</div></div>
+            <span class="badge badge-limit">In use now</span>
+          </div>
+          <div class="credential-row"><label>ID</label><div class="credential-value">${escapeHtml(a.username)}</div><div class="row-actions"><button class="mini-btn" onclick="copyValue('${a.id}','username')" title="Copy username">⧉</button></div></div>
+          <div class="credential-row"><label>PASS</label><div class="credential-value">${passwordText}</div><div class="row-actions"><button class="mini-btn" onclick="togglePassword('${a.id}')" title="Show password">${visible ? '◉' : '◎'}</button><button class="mini-btn" onclick="copyValue('${a.id}','password')" title="Copy password">⧉</button></div></div>
+          <div class="credential-row"><label>FE</label><div class="credential-value">${escapeHtml(a.feEmail || 'Not set')}</div><div class="row-actions"><button class="mini-btn" onclick="copyValue('${a.id}','feEmail')" title="Copy first email">⧉</button></div></div>
+          <div class="credential-row"><label>FE PASS</label><div class="credential-value">${a.fePassword ? fePasswordText : 'Not set'}</div><div class="row-actions"><button class="mini-btn" onclick="toggleFePassword('${a.id}')" title="Show FE password" ${a.fePassword ? '' : 'disabled'}>${feVisible ? '◉' : '◎'}</button><button class="mini-btn" onclick="copyValue('${a.id}','fePassword')" title="Copy FE password" ${a.fePassword ? '' : 'disabled'}>⧉</button></div></div>
+          <div class="meta-row">
+            <span class="chip">Rank: ${escapeHtml(a.rank || 'Not set')}</span>
+            <span class="chip">Region: ${escapeHtml(a.region || 'Other')}</span>
+            <span class="chip">All-time: ${allTimeUses}</span>
+          </div>
+          <div class="cooldown-panel">
+            <div>
+              <div class="cooldown-label">Ready in</div>
+              <div class="cooldown-time">${formatDuration(remaining)}</div>
+            </div>
+            <button class="btn btn-ghost" onclick="returnToHome('${a.id}')">Return Now</button>
+          </div>
+          <div class="time-grid">
+            <div class="time-box"><span>Used at</span><strong>${formatDateTime(usedAt)}</strong></div>
+            <div class="time-box"><span>Auto return</span><strong>${formatDateTime(readyAt)}</strong></div>
+          </div>
+          <div class="card-footer"><button class="mini-btn" onclick="editAccount('${a.id}')" title="Edit account">✎</button><button class="mini-btn" onclick="deleteAccount('${a.id}')" title="Delete account">⌫</button></div>
+        </article>`;
+    }
+
+    function openModal(id) { $(id).classList.add('show'); }
+    function closeModal(el) { el.closest('.modal-backdrop').classList.remove('show'); }
+
+    function resetAccountForm() {
+      state.editingId = null;
+      $('accountModalTitle').textContent = 'Add Account';
+      $('accountForm').reset();
+      $('dailyLimit').value = 1;
+      $('region').value = 'EU';
+      $('accountStatus').value = 'active';
+      $('todayUsesInput').value = 0;
+      $('allTimeUsesInput').value = 0;
+      $('feEmail').value = '';
+      $('fePassword').value = '';
+      $('accountName').value = `Account ${state.accounts.length + 1}`;
+    }
+
+    function editAccount(id) {
+      const a = state.accounts.find(x => x.id === id); if (!a) return;
+      state.editingId = id;
+      $('accountModalTitle').textContent = 'Edit Account';
+      $('accountName').value = a.name;
+      $('dailyLimit').value = a.dailyLimit || 1;
+      $('username').value = a.username;
+      $('password').value = a.password;
+      $('feEmail').value = a.feEmail || '';
+      $('fePassword').value = a.fePassword || '';
+      $('rank').value = a.rank || '';
+      $('region').value = a.region || 'Other';
+      $('accountStatus').value = a.status || 'active';
+      $('todayUsesInput').value = a.todayUses || 0;
+      $('allTimeUsesInput').value = Math.max(0, Number(a.totalUses || 0));
+      $('notes').value = a.notes || '';
+      openModal('accountModal');
+    }
+
+    function deleteAccount(id) {
+      const a = state.accounts.find(x => x.id === id); if (!a) return;
+      if (!confirm(`Delete “${a.name}”? This cannot be undone.`)) return;
+      state.accounts = state.accounts.filter(x => x.id !== id);
+      saveState(); render(); showToast('Account deleted');
+    }
+
+    function changeUse(id, delta) {
+      const a = state.accounts.find(x => x.id === id); if (!a) return;
+      if (delta > 0 && (a.status === 'disabled' || isCoolingDown(a))) return;
+      const current = Number(a.todayUses || 0);
+      const limit = Number(a.dailyLimit || 1);
+      const next = delta > 0 ? current + 1 : Math.max(0, current - 1);
+      const actualDelta = next - current;
+      a.todayUses = next;
+      a.totalUses = Math.max(0, Number(a.totalUses || 0) + actualDelta);
+      if (delta > 0 && actualDelta > 0) {
+        const now = Date.now();
+        a.lastUsedAt = new Date(now).toISOString();
+        a.cooldownUntil = new Date(now + COOLDOWN_MS).toISOString();
+        a.lastCooldownHours = COOLDOWN_HOURS;
+        showToast(`Moved to In Use for ${COOLDOWN_HOURS} hours`);
+      }
+      a.updatedAt = new Date().toISOString();
+      saveState(); render();
+    }
+
+    function returnToHome(id) {
+      const a = state.accounts.find(x => x.id === id); if (!a) return;
+      a.cooldownUntil = '';
+      a.updatedAt = new Date().toISOString();
+      saveState(); render(); showToast('Account returned to Home');
+    }
+
+    function togglePassword(id) {
+      state.passwordVisible.has(id) ? state.passwordVisible.delete(id) : state.passwordVisible.add(id);
+      render();
+    }
+
+    function toggleFePassword(id) {
+      state.fePasswordVisible.has(id) ? state.fePasswordVisible.delete(id) : state.fePasswordVisible.add(id);
+      render();
+    }
+
+    async function copyValue(id, key) {
+      const a = state.accounts.find(x => x.id === id); if (!a) return;
+      const labels = { username: 'Username', password: 'Password', feEmail: 'First email', fePassword: 'FE password' };
+      try { await navigator.clipboard.writeText(a[key] || ''); showToast(`${labels[key] || 'Value'} copied`); }
+      catch { showToast('Copy failed. Please copy manually.'); }
+    }
+
+    function parseBulk(text) {
+      return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+        let parts;
+        if (line.includes('|')) parts = line.split('|');
+        else if (line.includes(':')) parts = line.split(':');
+        else parts = line.split(/\s+/);
+        const username = (parts.shift() || '').trim();
+        const password = parts.join(line.includes('|') ? '|' : line.includes(':') ? ':' : ' ').trim();
+        return { username, password };
+      }).filter(x => x.username && x.password);
+    }
+
+    function updateBulkPreview() {
+      state.bulkParsed = parseBulk($('bulkText').value);
+      $('importPreview').hidden = state.bulkParsed.length === 0;
+      $('importBtn').disabled = state.bulkParsed.length === 0;
+      $('previewHead').textContent = `${state.bulkParsed.length} valid account${state.bulkParsed.length === 1 ? '' : 's'} detected`;
+      $('previewList').innerHTML = state.bulkParsed.slice(0, 30).map((x, i) => `<div class="preview-item"><span class="preview-index">✓ ${i+1}</span><code>${escapeHtml(x.username)}</code><code>${'•'.repeat(Math.min(x.password.length, 14))}</code></div>`).join('');
+    }
+
+    $('accountForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const existing = state.accounts.find(x => x.id === state.editingId);
+      const account = {
+        id: existing?.id || createId(),
+        name: $('accountName').value.trim(),
+        username: $('username').value.trim(),
+        password: $('password').value,
+        feEmail: $('feEmail').value.trim(),
+        fePassword: $('fePassword').value,
+        rank: $('rank').value.trim(),
+        region: $('region').value,
+        status: $('accountStatus').value,
+        dailyLimit: Math.max(1, Number($('dailyLimit').value || 1)),
+        todayUses: Math.max(0, Number($('todayUsesInput').value || 0)),
+        totalUses: Math.max(0, Number($('allTimeUsesInput').value || 0)),
+        notes: $('notes').value.trim(),
+        createdAt: existing?.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      account.todayUses = Math.min(account.todayUses, account.dailyLimit);
+      account.totalUses = Math.max(account.todayUses, account.totalUses);
+      if (existing) state.accounts = state.accounts.map(x => x.id === existing.id ? account : x);
+      else state.accounts.push(account);
+      saveState(); render(); $('accountModal').classList.remove('show'); showToast(existing ? 'Account updated' : 'Account added');
+    });
+
+    $('bulkText').addEventListener('input', updateBulkPreview);
+    $('importBtn').addEventListener('click', () => {
+      const start = state.accounts.length;
+      state.accounts.push(...state.bulkParsed.map((x, i) => ({
+        id: createId(), name: `Account ${start + i + 1}`, username: x.username, password: x.password,
+        rank: '', region: 'EU', status: 'active', dailyLimit: 1, todayUses: 0, totalUses: 0, notes: '',
+        createdAt: new Date(Date.now() + i).toISOString(), updatedAt: new Date().toISOString()
+      })));
+      saveState(); render(); $('bulkModal').classList.remove('show'); $('bulkText').value = ''; updateBulkPreview(); showToast(`${state.bulkParsed.length || 'Accounts'} imported`);
+      state.bulkParsed = [];
+    });
+
+    document.querySelectorAll('.page-tab').forEach(tab => tab.addEventListener('click', () => { state.activeView = tab.dataset.view; render(); }));
+
+    $('addBtn').addEventListener('click', () => { resetAccountForm(); openModal('accountModal'); });
+    $('emptyAddBtn').addEventListener('click', () => { resetAccountForm(); openModal('accountModal'); });
+    $('bulkBtn').addEventListener('click', () => openModal('bulkModal'));
+    $('settingsBtn').addEventListener('click', () => openModal('settingsModal'));
+    document.querySelectorAll('.modal-close').forEach(btn => btn.addEventListener('click', () => closeModal(btn)));
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.remove('show'); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.show').forEach(x => x.classList.remove('show')); });
+
+    ['searchInput','filterSelect','sortSelect'].forEach(id => $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', render));
+    $('themeSelect').addEventListener('change', () => { const theme = $('themeSelect').value; applyTheme(theme); localStorage.setItem(THEME_KEY, theme); showToast('Theme updated'); });
+    $('resetTodayBtn').addEventListener('click', () => {
+      if (!confirm("Reset today's usage for every account?")) return;
+      state.accounts = state.accounts.map(a => ({ ...a, todayUses: 0 })); saveState(); render(); showToast("Today's usage reset");
+    });
+    $('clearAllBtn').addEventListener('click', () => {
+      if (!confirm('Delete every saved account from this browser?')) return;
+      state.accounts = []; saveState(); render(); $('settingsModal').classList.remove('show'); showToast('All data deleted');
+    });
+    $('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ app: 'Valorant Accounts Boosting', version: 1, exportedAt: new Date().toISOString(), accounts: state.accounts }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `valorant-accounts-backup-${localDateKey()}.json`; a.click(); URL.revokeObjectURL(url); showToast('Backup exported');
+    });
+    $('backupImportBtn').addEventListener('click', () => $('backupFile').click());
+    $('backupFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data.accounts)) throw new Error('Invalid backup');
+        if (!confirm(`Replace current data with ${data.accounts.length} accounts from this backup?`)) return;
+        state.accounts = data.accounts; saveState(); render(); showToast('Backup restored');
+      } catch { alert('This is not a valid Valorant Accounts Boosting backup file.'); }
+      e.target.value = '';
+    });
+
+    loadState(); formatDate(); render();
+    setInterval(render, 1000);
+    window.editAccount = editAccount;
+    window.deleteAccount = deleteAccount;
+    window.changeUse = changeUse;
+    window.returnToHome = returnToHome;
+    window.togglePassword = togglePassword;
+    window.toggleFePassword = toggleFePassword;
+    window.copyValue = copyValue;
+  </script>
+</body>
+</html>
